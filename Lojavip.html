@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mirage City RP - Loja VIP</title>
+
+  <!-- Font Awesome (ícones bonitos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-pap3b+6YqvGQm9e+V3ZQy1b6Z0qkq0YlYQ/6p9KfQv1z0e0pJqz6x0s1nS6yZ7fQw6q0h2X6bK9lQX5q5qg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root{
+      --bg:#070708;
+      --panel:#0f1113;
+      --card:#141617;
+      --accent:#ffd166;
+      --neon:#00ff88;
+      --muted:#bdbdbd;
+      --glass: rgba(255,255,255,0.02);
+      --radius:12px;
+      font-family: Inter, Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#050506 0%,#0b0b0c 100%);
+      color:#eaeaea;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Header / Nav */
+    header{
+      padding:26px 18px;
+      text-align:center;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(90deg, rgba(255,209,102,0.02), transparent);
+    }
+    header h1{ margin:0; color:var(--accent); font-size:24px; letter-spacing:0.2px; }
+    header p{ margin:6px 0 0; color:var(--muted); font-size:13px; }
+
+    nav{
+      background:var(--panel);
+      padding:10px;
+      text-align:center;
+      border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+    nav a{ color:var(--muted); margin:0 10px; text-decoration:none; font-weight:600; font-size:14px; }
+    nav a.active{ color:var(--neon); }
+
+    .container{ max-width:1220px; margin:22px auto; padding:0 18px 80px; }
+
+    h2{ color:var(--neon); margin:0 0 12px; font-size:18px; }
+
+    /* Grid */
+    .shop-grid{
+      display:grid;
+      gap:18px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      align-items:start;
+    }
+
+    /* Card */
+    .vip{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.06));
+      border-radius:var(--radius);
+      padding:14px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      max-height:720px;
+      overflow:auto;
+    }
+
+    .vip-head{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .vip-icon{
+      width:56px;
+      height:56px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.02);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      color:var(--neon);
+      flex-shrink:0;
+    }
+    .vip-title{
+      flex:1;
+    }
+    .vip-title h3{ margin:0; color:var(--accent); font-size:16px; }
+    .vip-title .sub{ color:var(--muted); font-size:13px; margin-top:4px; }
+
+    .price{
+      font-size:16px;
+      color:var(--neon);
+      font-weight:800;
+      text-align:right;
+    }
+
+    /* Collapse (summary) */
+    .summary{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.4;
+      margin-top:6px;
+    }
+    details{ background:transparent; border-radius:8px; }
+    summary{
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      cursor:pointer;
+      padding:8px 10px;
+      border-radius:8px;
+      color:var(--muted);
+      background:linear-gradient(180deg, rgba(255,255,255,0.005), transparent);
+      font-weight:600;
+    }
+    summary::-webkit-details-marker { display:none; }
+
+    .caret{ font-size:14px; color:var(--neon); }
+
+    .perks{
+      margin:12px 6px 0 6px;
+      padding-left:14px;
+      color:#e9e9e9;
+      font-size:13px;
+      line-height:1.45;
+    }
+    .perks li{ margin-bottom:8px; position:relative; padding-left:10px; }
+    .perks li:before{
+      content: "•";
+      position:absolute;
+      left:0;
+      color:var(--accent);
+      font-weight:700;
+      top:0;
+    }
+
+    .btn{
+      margin-top:12px;
+      background:var(--neon);
+      color:#000;
+      padding:10px 12px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:800;
+      align-self:center;
+    }
+    .btn:hover{ filter:brightness(.95) }
+
+    .small{ font-size:12px; color:var(--muted); text-align:center; margin-top:6px; }
+
+    footer{
+      padding:18px; text-align:center; color:#8b8b8b; margin-top:26px; border-top:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Modal */
+    .modal-back{
+      position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; z-index:1200;
+    }
+    .modal{
+      width:100%; max-width:520px; background:var(--panel); padding:18px; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.75);
+    }
+    .modal h3{ margin:0 0 8px; color:var(--neon); }
+    .modal .close{ float:right; background:none; border:none; color:#aaa; font-size:18px; cursor:pointer; }
+    .modal input{ width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #222; background:#0f1011; color:#fff; }
+    #purchaseNotice{ margin-top:10px; color:var(--muted); white-space:pre-line; font-size:13px; }
+    #pixBox{ display:none; margin-top:12px; background:#0b0b0b; padding:10px; border-radius:8px; display:flex; gap:8px; align-items:center; justify-content:space-between; }
+    #pixKey{ color:var(--neon); font-weight:800; word-break:break-all; }
+    #copyBtn{ background:var(--neon); border:none; padding:8px 10px; border-radius:8px; cursor:pointer; color:#000; font-weight:800; }
+    #qrCode{ margin-left:8px; }
+    @media (max-width:420px){
+      .vip{ max-height:560px; }
+      .vip-icon{ width:48px; height:48px; font-size:20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Mirage City RP — Loja VIP</h1>
+  <p>Planos e benefícios (textos extraídos das páginas oficiais e adaptados para Mirage City RP)</p>
+</header>
+
+<nav>
+  <a href="index.html">Início</a>
+  <a href="lojavip.html" class="active">Loja VIP</a>
+  <a href="https://discord.gg/p4shJQG4bf" target="_blank">Discord</a>
+</nav>
+
+<div class="container">
+  <section id="loja">
+    <h2>Planos VIP — Detalhes completos</h2>
+
+    <div class="shop-grid">
+
+      <!-- VIP Pé na Areia -->
+      <article class="vip" id="penaareia">
+        <div class="vip-head">
+          <div class="vip-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+          <div class="vip-title">
+            <h3>VIP Pé na Areia</h3>
+            <div class="sub">Plano com temas de praia, veículos e itens colecionáveis</div>
+          </div>
+          <div class="price">R$ 149,27</div>
+        </div>
+
+        <div class="summary">2 veículos Resgate VIP, bônus de R$1.000.000, mochila +120kg e muito mais.</div>
+
+        <details>
+          <summary>
+            <span>Ver benefícios completos</span>
+            <span class="caret"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <ul class="perks">
+            <li><strong>Veículos</strong>: 2× Veículo Resgate VIP (você escolhe 1 da categoria Resgate VIP). Veículos exclusivos opcionais: BF SG1150, Declasse Alamo.</li>
+            <li><strong>Benefícios para veículos</strong>: Baú de todos os carros +100 kg; 5 vagas na garagem; Buff de aceleração nos veículos +2%; comando <code>/rgbc</code> (troca de cor); 2 placas personalizadas.</li>
+            <li><strong>Itens colecionáveis</strong>: Prancha de surf decorativa.</li>
+            <li><strong>Dinheiro & Farm</strong>: Bônus = R$ 1.000.000 in-game; Salário: R$ 15.000 por hora; Buff no farm AFK: +20%.</li>
+            <li><strong>Benefícios diversos</strong>: Acesso ao Santafy (/som); Mochila +120 kg; Item “Bandagem” cura instantânea; Acesso ao comando <code>/kit</code> (rádio, celular, adrenalina, kit reparo, etc.); Prioridade nível “Lançamento” na fila; Acesso ao <code>/barbearia</code>.</li>
+            <li><strong>RolyGram</strong>: Verificado no RolyGram; +500 seguidores a cada renovação.</li>
+            <li><strong>Armas & Acessórios</strong>: Comando <code>/attachs</code> sem item; Comando <code>/cor</code> 1-13 para armas; 5 fuzis + 500 munições; 5 pistolas + 500 munições.</li>
+            <li><strong>Skins</strong>: Skin de Fuzil; Skin de Pistola (G3 MK2 ANIME, FIVE SEVEN TOXIC).</li>
+            <li><strong>Pós-morte / Respawn</strong>: Permite definir respawn personalizado (<code>/customspawn</code>); Redução no tempo de espera após morte: 120s → 30s.</li>
+            <li><strong>Avisos / Regras</strong>: Policiais devem estar fora de serviço e vivos no momento da compra; Duração: 30 dias; Veículos válidos até o Wipe; Compra renovada automaticamente a cada 30 dias.</li>
+          </ul>
+        </details>
+
+        <button class="btn" onclick="openBuyModal('VIP Pé na Areia','149,27')"><i class="fa-solid fa-cart-plus"></i> Comprar</button>
+        <div class="small">Fonte adaptada das páginas oficiais do fornecedor.</div>
+      </article>
+
+      <!-- VIP Bronze -->
+      <article class="vip" id="bronze">
+        <div class="vip-head">
+          <div class="vip-icon"><i class="fa-solid fa-medal"></i></div>
+          <div class="vip-title">
+            <h3>VIP Bronze</h3>
+            <div class="sub">Plano básico com veículo, dinheiro e itens úteis</div>
+          </div>
+          <div class="price">R$ 37,31</div>
+        </div>
+
+        <div class="summary">Elegy RH8 rotativo, R$100k, mochila +50kg, kit e prioridade na fila (30 dias).</div>
+
+        <details>
+          <summary>
+            <span>Ver benefícios completos</span>
+            <span class="caret"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <ul class="perks">
+            <li><strong>Veículo</strong> (rotativo a cada 30 dias): Elegy RH8 — após adquirir, o veículo será setado automaticamente na sua garagem.</li>
+            <li><strong>Benefícios para veículos</strong>: Baú de todos os carros +30 kg; 2 vagas na garagem; Buff de hidratação de veículos +2%.</li>
+            <li><strong>Dinheiro & Farm</strong>: Bônus = R$ 100.000 in-game; Salário: R$ 2.000 por hora; Buff no farm AFK: +5%.</li>
+            <li><strong>Como resgatar</strong>: Você receberá automaticamente R$ 100.000 in-game após adquirir — verificar no app BANK (extrato).</li>
+            <li><strong>Destaque / Medalhas</strong>: Medalha Bronze sobre o personagem (Alt); Medalha Bronze ao lado do nome nos chats; Tag “Vip Bronze” no Discord.</li>
+            <li><strong>Benefícios diversos</strong>: Mochila +50 kg; Item “Bandagem” cura instantânea; Acesso ao comando <code>/kit</code>; Prioridade nível Bronze na fila de login.</li>
+            <li><strong>RolyGram</strong>: +30 seguidores no RolyGram (a cada renovação).</li>
+            <li><strong>Armas & Munições</strong>: Acesso ao <code>/attachs</code> sem item; Comando <code>/cor</code> 1–13; 3 fuzis + 300 munições; 3 pistolas + 300 munições.</li>
+            <li><strong>Skins</strong>: Skin de Pistola e Skin de Fuzil.</li>
+            <li><strong>Pós-morte</strong>: Redução do tempo de espera após morte de 120s para 90s.</li>
+            <li><strong>Avisos</strong>: Policiais devem estar fora de serviço e vivos na compra; Duração: 30 dias; Veículos até o Wipe; Compra renovada automaticamente.</li>
+          </ul>
+        </details>
+
+        <button class="btn" onclick="openBuyModal('VIP Bronze','37,31')"><i class="fa-solid fa-cart-plus"></i> Comprar</button>
+      </article>
+
+      <!-- VIP Prata -->
+      <article class="vip" id="prata">
+        <div class="vip-head">
+          <div class="vip-icon"><i class="fa-solid fa-medal" style="color:#c0c0c0;"></i></div>
+          <div class="vip-title">
+            <h3>VIP Prata</h3>
+            <div class="sub">Melhor que Bronze: mais dinheiro, mochila e benefícios</div>
+          </div>
+          <div class="price">R$ 58,64</div>
+        </div>
+
+        <div class="summary">1 veículo Resgate VIP, R$300k, mochila +80kg, respawn 60s (30 dias).</div>
+
+        <details>
+          <summary>
+            <span>Ver benefícios completos</span>
+            <span class="caret"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <ul class="perks">
+            <li><strong>Veículo</strong>: 1× Veículo Resgate VIP (você escolhe 1 da categoria “Resgate VIP”).</li>
+            <li><strong>Benefícios para veículos</strong>: Baú de todos os carros +50 kg; 3 vagas na garagem; Buff de hidratação +2%.</li>
+            <li><strong>Dinheiro & Farm</strong>: Bônus = R$ 300.000 in-game; Salário: R$ 5.000 por hora; Buff no farm AFK: +10%.</li>
+            <li><strong>Como resgatar</strong>: Ao adquirir o plano, você já recebe automaticamente os R$ 300.000 in-game — verificar no app BANK (extrato).</li>
+            <li><strong>Destaque / Medalhas</strong>: Medalha Prata sobre o personagem; Medalha Prata nos chats; Tag “Vip Prata” no Discord.</li>
+            <li><strong>Benefícios diversos</strong>: Acesso ao Santafy (/som); Mochila +80 kg; Item “Bandagem” cura instantânea; Acesso ao comando <code>/kit</code>; Prioridade nível Prata na fila.</li>
+            <li><strong>RolyGram</strong>: Verificado e +100 seguidores por renovação.</li>
+            <li><strong>Armas & Acessórios</strong>: Comando <code>/attachs</code> sem item; Comando <code>/cor</code> 1-13; 3 fuzis + 300 munições; 3 pistolas + 300 munições.</li>
+            <li><strong>Skins</strong>: Skin de Fuzil e Skin de Pistola.</li>
+            <li><strong>Pós-morte / Respawn</strong>: Permite definir respawn personalizado (<code>/customspawn</code>); Redução de tempo de espera: 120s → 60s.</li>
+            <li><strong>Avisos</strong>: Policiais fora de serviço e vivos ao comprar; Duração: 30 dias; Veículos até o Wipe; Renovação automática.</li>
+          </ul>
+        </details>
+
+        <button class="btn" onclick="openBuyModal('VIP Prata','58,64')"><i class="fa-solid fa-cart-plus"></i> Comprar</button>
+      </article>
+
+      <!-- VIP Ouro -->
+      <article class="vip" id="ouro">
+        <div class="vip-head">
+          <div class="vip-icon"><i class="fa-solid fa-crown"></i></div>
+          <div class="vip-title">
+            <h3>VIP Ouro</h3>
+            <div class="sub">Grande salto em benefícios: veículos, dinheiro e prioridade</div>
+          </div>
+          <div class="price">R$ 95,96</div>
+        </div>
+
+        <div class="summary">2 veículos Resgate VIP, R$1.000.000, mochila +120kg, respawn 30s (30 dias).</div>
+
+        <details>
+          <summary>
+            <span>Ver benefícios completos</span>
+            <span class="caret"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <ul class="perks">
+            <li><strong>Como resgatar veículos</strong>: Abra <code>/carrosvip</code>, clique em "Resgatar agora" e escolha (teste drive disponível).</li>
+            <li><strong>Veículos</strong>: 2× Veículo Resgate VIP (você escolhe).</li>
+            <li><strong>Benefícios para veículos</strong>: Baú +100 kg; 5 vagas na garagem; Buff de aceleração +2%; Comando <code>/rgbc</code> (troca de cor); 2 placas personalizadas.</li>
+            <li><strong>Dinheiro & Farm</strong>: Bônus R$ 1.000.000 in-game; Salário: R$ 15.000 por hora; Buff farm AFK +20%.</li>
+            <li><strong>Destaques</strong>: Medalha Ouro (Alt); Medalha ao lado do nome nos chats; Tag “Vip Ouro” no Discord.</li>
+            <li><strong>Benefícios diversos</strong>: Acesso ao Santafy (/som); Mochila +120 kg; Item “Bandagem” cura instantaneamente; Comando <code>/kit</code>; Prioridade nível Ouro na fila; <code>/barbearia</code> em qualquer local.</li>
+            <li><strong>RolyGram</strong>: Verificado +500 seguidores a cada renovação.</li>
+            <li><strong>Armas & Munições</strong>: 5 fuzis + 500 munições; 5 pistolas + 500 munições; Comando <code>/attachs</code> sem item; Comando <code>/cor</code> 1-13.</li>
+            <li><strong>Skins</strong>: Skins para Fuzil e Pistola.</li>
+            <li><strong>Pós-morte</strong>: Redução de tempo de espera 120s → 30s; Permite <code>/customspawn</code>.</li>
+            <li><strong>Avisos</strong>: Policiais fora de serviço e vivos; Duração: 30 dias; Veículos até o Wipe; Renovação automática.</li>
+          </ul>
+        </details>
+
+        <button class="btn" onclick="openBuyModal('VIP Ouro','95,96')"><i class="fa-solid fa-cart-plus"></i> Comprar</button>
+      </article>
+
+      <!-- VIP Platinum -->
+      <article class="vip" id="platinum">
+        <div class="vip-head">
+          <div class="vip-icon"><i class="fa-solid fa-gem"></i></div>
+          <div class="vip-title">
+            <h3>VIP Platinum</h3>
+            <div class="sub">Plano com veículos blindados, grande bônus e mais privilégios</div>
+          </div>
+          <div class="price">R$ 181,26</div>
+        </div>
+
+        <div class="summary">Veículo blindado exclusivo, R$4.000.000, mochila +200kg, respawn 15s (30 dias).</div>
+
+        <details>
+          <summary>
+            <span>Ver benefícios completos</span>
+            <span class="caret"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <ul class="perks">
+            <li><strong>Veículo exclusivo blindado</strong>: Ubermach Rebla SUV Blindado (16 tiros, pneus full) — atualizado a cada 30 dias.</li>
+            <li><strong>Veículos Resgate VIP</strong>: 3× (você escolhe 2 da categoria Resgate VIP).</li>
+            <li><strong>Benefícios para veículos</strong>: Baú +150 kg; 12 vagas na garagem; Buff de aceleração +3%; Comando <code>/rgbc</code>; 4 placas personalizadas; Isenção de IPVA.</li>
+            <li><strong>Dinheiro & Farm</strong>: Bônus: R$ 4.000.000 in-game; Salário: R$ 28.000 por hora; Buff farm AFK +22%.</li>
+            <li><strong>Destaques</strong>: Medalha Platinum no personagem; Tag no Discord.</li>
+            <li><strong>Benefícios diversos</strong>: Mochila +200 kg; Bandagem cura instantânea; Acesso ao <code>/kit</code> e <code>/barbearia</code>; Prioridade Platinum na fila.</li>
+            <li><strong>RolyGram</strong>: Verificado + 4.000 seguidores (requer Fotogram criado previamente).</li>
+            <li><strong>Armas & Munições</strong>: 20 fuzis + 4.000 munições; 20 pistolas + 4.000 munições; Comando <code>/attachs</code> sem item; Comando <code>/cor</code> 1–13.</li>
+            <li><strong>Skins</strong>: Skins de Pistola e Fuzil.</li>
+            <li><strong>Pós-morte</strong>: Respawn personalizado; Redução 120s → 15s.</li>
+            <li><strong>Avisos</strong>: Policiais fora de serviço e vivos; Duração: 30 dias; Veículos até o Wipe; Renovação automática.</li>
+          </ul>
+        </details>
+
+        <button class="btn" onclick="openBuyModal('VIP Platinum','181,26')"><i class="fa-solid fa-cart-plus"></i> Comprar</button>
+      </article>
+
+      <!-- VIP Black -->
+      <article class="vip" id="black">
+        <div class="vip-head">
+          <div class="vip-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="vip-title">
+            <h3>VIP Black</h3>
+            <div class="sub">Top-tier: blindados, enormes bônus e privilégios exclusivos</div>
+          </div>
+          <div class="price">R$ 794,37</div>
+        </div>
+
+        <div class="summary">Pegassi Torros Blindado, R$10.000.000, mochila +400kg, respawn 10s (60 dias).</div>
+
+        <details>
+          <summary>
+            <span>Ver benefícios completos</span>
+            <span class="caret"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <ul class="perks">
+            <li><strong>Veículo exclusivo Black</strong>: Pegassi Torros Blindado (32 tiros, pneus full), rotativo a cada 60 dias.</li>
+            <li><strong>Veículos Resgate VIP</strong>: 5× (você escolhe 4 da categoria Resgate VIP).</li>
+            <li><strong>Benefícios para veículos</strong>: Baú +300 kg; 30 vagas na garagem; Buff de aceleração +5%; <code>/rgbc</code>; 10 placas personalizadas; Isenção de IPVA.</li>
+            <li><strong>Dinheiro & Farm</strong>: Bônus R$ 10.000.000 in-game; Salário: R$ 70.000 por hora; Buff farm AFK +25%.</li>
+            <li><strong>Destaques</strong>: Medalha Black no personagem (Alt); Medalha no chat; Chat preto; Tag no Discord.</li>
+            <li><strong>Benefícios diversos</strong>: Mochila +400 kg; Bandagem cura instantânea; <code>/kit</code>; Prioridade Black na fila; <code>/barbearia</code>.</li>
+            <li><strong>RolyGram</strong>: Verificado + 10.000 seguidores.</li>
+            <li><strong>Armas & Munições</strong>: 50 fuzis + 10.000 munições; 50 pistolas + 5.000 munições; <code>/attachs</code> sem item; <code>/cor</code> 1–13.</li>
+            <li><strong>Skins</strong>: Skins de Pistola e Fuzil.</li>
+            <li><strong>Pós-morte</strong>: Respawn personalizado; Redução 120s → 10s.</li>
+            <li><strong>Avisos</strong>: Policiais fora de serviço e vivos; Duração: 60 dias; Veículos até o Wipe; Renovação automática a cada 60 dias.</li>
+          </ul>
+        </details>
+
+        <button class="btn" onclick="openBuyModal('VIP Black','794,37')"><i class="fa-solid fa-cart-plus"></i> Comprar</button>
+      </article>
+
+      <!-- VIP Polícia -->
+      <article class="vip" id="policia">
+        <div class="vip-head">
+          <div class="vip-icon"><i class="fa-solid fa-badge"></i></div>
+          <div class="vip-title">
+            <h3>VIP Polícia</h3>
+            <div class="sub">Benefícios pensados para policiais — salário e equipamentos</div>
+          </div>
+          <div class="price">R$ 58,64</div>
+        </div>
+
+        <div class="summary">R$200k, salário R$8k/h, mochila +60kg, kit e prioridade (30 dias).</div>
+
+        <details>
+          <summary>
+            <span>Ver benefícios completos</span>
+            <span class="caret"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <ul class="perks">
+            <li><strong>Bônus</strong>: R$ 200.000 in-game.</li>
+            <li><strong>Salário</strong>: R$ 8.000 por hora.</li>
+            <li><strong>Buff farm AFK</strong>: +8%.</li>
+            <li><strong>Mochila</strong>: +60 kg.</li>
+            <li><strong>Item</strong>: “Bandagem” cura instantânea.</li>
+            <li><strong>Comandos</strong>: <code>/kit</code> (rádio, celular, adrenalina, kit reparo); <code>/attachs</code> sem item; <code>/cor</code> 1-13.</li>
+            <li><strong>Prioridade</strong>: Nível Polícia na fila.</li>
+            <li><strong>Destaques</strong>: Medalha Polícia no personagem / chat; Tag VIP Polícia no Discord.</li>
+            <li><strong>Armas & Munições</strong>: 5 fuzis + 500 munições; 5 pistolas + 500 munições.</li>
+            <li><strong>Skins</strong>: Pistola e Fuzil.</li>
+            <li><strong>Pós-morte</strong>: Redução 120s → 50s.</li>
+            <li><strong>Avisos</strong>: Policiais fora de serviço e vivos na compra; Duração: 30 dias; Veículos até o Wipe; Renovação automática.</li>
+          </ul>
+        </details>
+
+        <button class="btn" onclick="openBuyModal('VIP Polícia','58,64')"><i class="fa-solid fa-cart-plus"></i> Comprar</button>
+      </article>
+
+      <!-- VIP PVP -->
+      <article class="vip" id="pvp">
+        <div class="vip-head">
+          <div class="vip-icon"><i class="fa-solid fa-skull-crossbones"></i></div>
+          <div class="vip-title">
+            <h3>VIP PVP</h3>
+            <div class="sub">Focado em combate: armas, skins e redução de morte</div>
+          </div>
+          <div class="price">R$ 26,65</div>
+        </div>
+
+        <div class="summary">Bônus R$100k, tempo de morte 20s, armas e skins (30 dias).</div>
+
+        <details>
+          <summary>
+            <span>Ver benefícios completos</span>
+            <span class="caret"><i class="fa-solid fa-chevron-down"></i></span>
+          </summary>
+          <ul class="perks">
+            <li><strong>Como resgatar</strong>: Você receberá item na mochila que ativa os prêmios — use o item <em>kitarmas</em> na mochila.</li>
+            <li><strong>Bônus</strong>: R$ 100.000 in-game (entregue automaticamente ao comprar).</li>
+            <li><strong>Mochila</strong>: +20 kg.</li>
+            <li><strong>Tempo de morte</strong>: reduzido para 20 segundos (duração: 30 dias).</li>
+            <li><strong>Extras</strong>: 1 troca de nome; 1 criação de personagem.</li>
+            <li><strong>Armas & Munições</strong>: 3 pistolas + 300 munições; 3 fuzis + 600 munições.</li>
+            <li><strong>Skins</strong>: Skin de Fuzil; Skin de Pistola (G3 MK2 WOLF, FIVE SEVEN BLOCOS).</li>
+            <li><strong>Avisos</strong>: Policiais devem estar fora de serviço e vivos na compra; Assinatura renovada automaticamente a cada 30 dias.</li>
+          </ul>
+        </details>
+
+        <button class="btn" onclick="openBuyModal('VIP PVP','26,65')"><i class="fa-solid fa-cart-plus"></i> Comprar</button>
+      </article>
+
+    </div>
+  </section>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal-back" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal" role="document">
+    <button class="close" onclick="closeModal()" aria-label="Fechar">&times;</button>
+    <h3 id="modalTitle">Comprar VIP</h3>
+    <p id="chosenPlan" style="color:var(--muted)"></p>
+
+    <input id="inpId" placeholder="Seu ID in-game (ex: 1)" aria-label="ID in-game" />
+    <input id="inpNick" placeholder="Seu nick in-game" aria-label="Nick in-game" />
+    <input id="inpDiscord" placeholder="Seu Discord (ex: Henzo#1234)" aria-label="Discord" />
+
+    <button class="btn" onclick="confirmPurchase()"><i class="fa-solid fa-check"></i> Gerar pedido</button>
+    <div id="purchaseNotice"></div>
+
+    <div id="pixBox">
+      <div style="flex:1">
+        <div style="font-size:12px;color:var(--muted)">Chave PIX</div>
+        <div id="pixKey">CHAVE_PIX_AQUI</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <button id="copyBtn" onclick="copyPix()"><i class="fa-regular fa-copy"></i> Copiar</button>
+        <canvas id="qrCode" width="140" height="140" aria-hidden="false" style="margin-top:8px"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Mirage City RP — Todos os direitos reservados.
+</footer>
+
+<!-- QR Code lib -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<script>
+  // Config - coloque suas chaves reais antes de publicar
+  const discordInvite = "https://discord.gg/p4shJQG4bf";
+  const chavePix = "CHAVE_PIX_AQUI"; // <-- substitua pela sua chave PIX real
+  const webhookURL = "SUA_WEBHOOK_AQUI"; // <-- substitua pelo webhook do Discord (opcional)
+
+  // Helpers para toggle icon rotate
+  document.addEventListener('click', (e) => {
+    const summ = e.target.closest('summary');
+    if (summ) {
+      // after a tiny delay toggle caret icon
+      setTimeout(() => {
+        const caret = summ.querySelector('.caret i');
+        const details = summ.parentElement;
+        if (details.open) {
+          caret.classList.remove('fa-chevron-down');
+          caret.classList.add('fa-chevron-up');
+        } else {
+          caret.classList.remove('fa-chevron-up');
+          caret.classList.add('fa-chevron-down');
+        }
+      }, 10);
+    }
+  });
+
+  // Modal logic
+  let currentPlan = null;
+  function openBuyModal(plan, price){
+    currentPlan = { plan, price };
+    document.getElementById('modalTitle').textContent = `Comprar ${plan}`;
+    document.getElementById('chosenPlan').textContent = `${plan} — R$ ${price}`;
+    document.getElementById('purchaseNotice').textContent = '';
+    document.getElementById('inpId').value = '';
+    document.getElementById('inpNick').value = '';
+    document.getElementById('inpDiscord').value = '';
+    document.getElementById('pixBox').style.display = 'none';
+    document.getElementById('modal').style.display = 'flex';
+    document.getElementById('modal').setAttribute('aria-hidden','false');
+  }
+  function closeModal(){
+    document.getElementById('modal').style.display = 'none';
+    document.getElementById('modal').setAttribute('aria-hidden','true');
+  }
+
+  function confirmPurchase(){
+    const id = document.getElementById('inpId').value.trim();
+    const nick = document.getElementById('inpNick').value.trim();
+    const discord = document.getElementById('inpDiscord').value.trim();
+
+    if(!id || !nick || !discord){
+      document.getElementById('purchaseNotice').textContent = '⚠️ Preencha ID, Nick e Discord.';
+      return;
+    }
+
+    const orderId = Math.random().toString(36).substring(2,10).toUpperCase();
+    const instr = `✅ Pedido gerado: ${orderId}\nPlano: ${currentPlan.plan} — R$ ${currentPlan.price}\n\n📌 Escaneie o QR Code ou copie a chave PIX abaixo\nDepois envie o comprovante no Discord: ${discordInvite}`;
+    document.getElementById('purchaseNotice').textContent = instr;
+
+    // Mostrar PIX
+    document.getElementById('pixKey').textContent = chavePix;
+    document.getElementById('pixBox').style.display = 'flex';
+
+    // Gerar QR Code (payload simples — ajuste conforme sua implementação PIX se necessário)
+    const amount = String(currentPlan.price).replace(',', '.');
+    const payload = `00020126360014BR.GOV.BCB.PIX01${String(chavePix).length.toString().padStart(2,'0')}${chavePix}52040000530398654${String(amount).length}${amount}5802BR5913Servidor Mirage6014Cidade Exemplo6207${currentPlan.plan}6304`;
+    const qrCanvas = document.getElementById('qrCode');
+    QRCode.toCanvas(qrCanvas, payload, { width: 140 }, function (error) {
+      if (error) console.error(error);
+    });
+
+    // Enviar ao webhook (opcional)
+    if(webhookURL && webhookURL !== "SUA_WEBHOOK_AQUI"){
+      fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          embeds: [{
+            title: "🛒 Novo Pedido de VIP",
+            color: 0x00ff88,
+            fields: [
+              { name: "ID in-game", value: id, inline: true },
+              { name: "Nick", value: nick, inline: true },
+              { name: "Discord", value: discord, inline: true },
+              { name: "Plano", value: `${currentPlan.plan} — R$ ${currentPlan.price}`, inline: false },
+              { name: "ID do Pedido", value: orderId, inline: false }
+            ],
+            footer: { text: "Mirage City RP - Loja VIP" },
+            timestamp: new Date()
+          }]
+        })
+      }).then(r => console.log("✅ Pedido enviado ao Discord")).catch(err => console.error(err));
+    } else {
+      console.log("⚠️ Webhook não configurado — insira sua URL em webhookURL");
+    }
+  }
+
+  function copyPix(){
+    navigator.clipboard.writeText(chavePix).then(()=> {
+      alert("✅ Chave PIX copiada!");
+    }).catch(()=> alert("⚠️ Não foi possível copiar a chave PIX automaticamente."));
+  }
+
+  // Accessibility: close modal with Esc
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mirage City RP</title>
+  <style>
+    :root{
+      --bg:#0f1113; --card:#151718; --accent:#00ff88; --muted:#9aa0a6;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, Arial, sans-serif;
+      background: linear-gradient(180deg,#071017 0%, #0f1113 100%);
+      color:#e7ecec;
+      line-height:1.5;
+    }
+    /* NAV */
+    .nav{position:sticky; top:0; background:#111; padding:12px 20px;}
+    .nav .wrap{max-width:var(--max-width); margin:0 auto; display:flex;align-items:center;justify-content:space-between;}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:44px;height:44px;border-radius:8px}
+    .brand h1{font-size:18px;margin:0;color:var(--accent)}
+    .menu a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    .menu a:hover{color:#fff}
+    /* HERO */
+    header.hero{
+      padding:36px 20px;
+      display:flex;justify-content:center;align-items:center;
+      background-image: url('https://images.unsplash.com/photo-1526403224740-203b8a5b5b38?q=80&w=1600');
+      background-size:cover; background-position:center;
+      min-height:260px;
+    }
+    .hero .overlay{background:rgba(0,0,0,0.6); padding:40px; border-radius:12px; max-width:var(--max-width); width:100%; text-align:center;}
+    .hero h2{color:var(--accent); font-size:34px; margin:0 0 8px}
+    .hero p{color:#dfe6e6; margin:0 0 12px}
+    /* content */
+    .container{max-width:var(--max-width); margin:30px auto; padding:0 20px}
+    .card{background:var(--card); padding:18px; border-radius:12px; margin-bottom:18px;}
+    h3{color:var(--accent); margin-bottom:10px}
+    p.small{color:var(--muted); margin:0 0 8px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:8px;background:var(--accent);color:#071017;text-decoration:none;font-weight:700}
+    .btn:hover{background:#00cc6a}
+    footer{padding:22px;color:var(--muted);text-align:center;margin-top:40px;background:#111}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="wrap">
+      <div class="brand">
+        
+        <h1>• Mirage City RP </h1>
+      </div>
+      <div class="menu">
+        <a href="#sobre">Sobre</a>
+        <a href="Lojavip.html">Loja VIP</a>
+        <a href="#como-jogar">Como Jogar</a>
+        <a href="https://discord.gg/p4shJQG4bf" target="_blank">Discord</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="overlay">
+      <h2>Bem-vindo ao Mirage City RP </h2>
+      <p>Economia realista, sistemas exclusivos e comunidade ativa.</p>
+      <div style="margin-top:12px">
+        <a class="btn" href="#como-jogar">Conectar-se</a>
+        <a class="btn" href="Lojavip.html" style="margin-left:8px">💎 Ir para Loja VIP</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <!-- SOBRE -->
+    <section id="sobre" class="card">
+      <h3>Sobre o Servidor</h3>
+      <p class="small">Mirage City RP é um servidor de Roleplay dedicado a oferecer a melhor experiência possível para os jogadores. Com um sistema de economia realista, veículos exclusivos, casas personalizáveis, empregos e eventos diários, cada jogador pode viver sua própria história na cidade.
+
+Nosso servidor também possui uma loja VIP completa, onde os jogadores podem adquirir benefícios exclusivos, carros especiais e itens raros para se destacarem no jogo.
+
+Além disso, contamos com uma equipe de suporte dedicada para ajudar os jogadores e garantir que a cidade esteja sempre segura e divertida.</p>
+      <ul style="margin-top:12px;color:var(--muted)">
+        <li>• Economia balanceada</li>
+        <li>• Eventos semanais</li>
+        <li>• Sistema de casas, carros e empregos</li>
+      </ul>
+    </section>
+
+    <!-- COMO JOGAR -->
+    <section id="como-jogar" class="card">
+      <h3>Como Jogar</h3>
+      <p class="small">Abra o FiveM e conecte-se usando o IP abaixo:</p>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div style="background:rgba(255,255,255,0.05);padding:10px;border-radius:8px;">
+          <strong>123.456.789.10:30120</strong>
+        </div>
+        <a class="btn" href="fivem://connect/123.456.789.10:30120">Conectar (FiveM)</a>
+        <a class="btn" href="https://discord.gg/p4shJQG4bf" target="_blank" style="margin-left:auto">Entrar no Discord</a>
+      </div>
+    </section>
+
+    <!-- REGRAS -->
+    <section id="regras" class="card">
+      <h3>Regras</h3>
+      <ul style="color:var(--muted)">
+        <li>• Sempre mantenha o RP.</li>
+        <li>• Respeite a Staff e os jogadores.</li>
+        <li>• Proibido qualquer cheat ou exploit.</li>
+        <li>• Em caso de dúvidas, abra um ticket no Discord.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+  • Mirage City RP • © <span id="year"></span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

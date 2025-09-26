@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carros - Mirage City RP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { margin:0; font-family:'Roboto',sans-serif; background:#0a0a0a; color:#f5f5f5; }
+        header { background:#111; padding:20px 50px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; }
+        header h1 { color:#ffcc00; }
+        nav a { color:#f5f5f5; text-decoration:none; margin-left:25px; font-weight:bold; transition:.3s; }
+        nav a:hover { color:#ffcc00; }
+        section { padding:80px 50px; }
+        h2 { font-size:36px; color:#ffcc00; text-align:center; margin-bottom:30px; }
+        .cards { display:flex; flex-wrap:wrap; justify-content:space-around; gap:20px; }
+        .card { background:#1a1a1a; border-radius:10px; padding:20px; flex:1 1 250px; text-align:center; transition:.3s; }
+        .card:hover { transform:translateY(-10px); box-shadow:0 0 20px #ffcc00; }
+        .card img { width:100%; border-radius:10px; margin-bottom:15px; }
+        .card h3 { color:#fff; margin-bottom:10px; }
+        .card p { color:#ccc; }
+        footer { background:#111; text-align:center; padding:20px; color:#777; }
+        @media(max-width:768px){ header{ flex-direction:column; } nav{ margin-top:10px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mirage City RP</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="vip.html">VIP</a>
+            <a href="cars.html">Carros</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Carros Disponíveis</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="https://i.imgur.com/3yV7pDt.jpg" alt="Carro Esportivo">
+                <h3>Carro Esportivo</h3>
+                <p>Alta velocidade e design moderno.</p>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/Z9FqP0F.jpg" alt="Carro Luxo">
+                <h3>Carro Luxo</h3>
+                <p>Conforto e status na cidade.</p>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/KLw1JXH.jpg" alt="Carro Econômico">
+                <h3>Carro Econômico</h3>
+                <p>Perfeito para iniciantes.</p>
+            </div>
+            <div class="card">
+                <img src="https://i.imgur.com/wvX1XST.jpg" alt="Carro Off-Road">
+                <h3>Carro Off-Road</h3>
+                <p>Para aventuras fora da cidade.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Mirage City RP. Todos os direitos reservados.
+    </footer>
+</body>
+</html>
